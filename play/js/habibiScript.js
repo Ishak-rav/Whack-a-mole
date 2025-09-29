@@ -426,6 +426,12 @@ var connectMetaMaskBtn = document.querySelector('#connectMetaMaskBtn');
 var walletStatus = document.querySelector('#walletStatus');
 var aboutBtn = document.querySelector('#aboutBtn');
 
+// New Game reste activé; la vérification se fait au clic avec alerte.
+//
+//
+//
+//
+
 // Tutorial Page
 var pageTutorial = document.querySelector('#pageTutorial');
 // --
@@ -630,6 +636,10 @@ toolsBox = {
         if (walletStatus) {
           walletStatus.textContent = 'Compte: ' + userAddress;
         }
+//
+//
+//
+//
 
       } catch (error) {
         console.error('Erreur lors de la connexion à MetaMask :', error);
@@ -1060,6 +1070,13 @@ document.ontouchmove = function(e) {
 // Tutorial Page Buttons
 // -- Start game Button
 toolsBox.onClickNTouchstart(tutPgStartGameBtn, function(){
+  // Garde-fou: obliger la connexion avant de démarrer
+  if (!userAddress) {
+    alert('Veuillez connecter votre wallet (MetaMask) pour lancer une partie.');
+    try { toolsBox.connectMetaMask(); } catch(e) {}
+    return;
+  }
+
   audioPool.playSound(buttonTap);
   gameEngine.stop(); // Reset the levels and time
 
@@ -1110,6 +1127,12 @@ abtPageBackBtn.addEventListener('click', function() {
 // Game Menu Buttons
 // -- New Game Button
 newGameBtn.addEventListener('click', function() {
+  // Garde-fou: obliger la connexion avant d'accéder au tutoriel
+  if (!userAddress) {
+    alert('Veuillez connecter votre wallet (MetaMask) pour lancer une partie.');
+    try { toolsBox.connectMetaMask(); } catch(e) {}
+    return;
+  }
   audioPool.playSound(buttonTap);
   toolsBox.showPage(pageTutorial);
   toolsBox.hidePage(pageGameMenu);
@@ -1155,8 +1178,16 @@ aboutBtn.addEventListener('click', function() {
       if (walletStatus) {
         walletStatus.textContent = 'Compte: ' + userAddress;
       }
+//
+//
+//
+//
     } else {
       if (walletStatus) walletStatus.textContent = 'Compte: Non connecté';
+//
+//
+//
+//
     }
   } catch(e) {
     console.warn('Impossible de lire eth_accounts:', e);
@@ -1173,6 +1204,10 @@ aboutBtn.addEventListener('click', function() {
           connectMetaMaskBtn.disabled = false;
         }
         if (walletStatus) walletStatus.textContent = 'Compte: Non connecté';
+//
+//
+//
+//
         return;
       }
       userAddress = accounts[0];
@@ -1184,6 +1219,10 @@ aboutBtn.addEventListener('click', function() {
         connectMetaMaskBtn.disabled = true;
       }
       if (walletStatus) walletStatus.textContent = 'Compte: ' + userAddress;
+//
+//
+//
+//
     });
 
     // Changement de réseau
